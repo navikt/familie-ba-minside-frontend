@@ -51,13 +51,6 @@ export function hentFamilieBaSakBaseUrl(): string {
     return 'http://localhost:8089';
 }
 
-export function hentFamilieIntegrasjonerBaseUrl(brukGcp = false): string {
-    if (brukGcp) {
-        return 'http://familie-integrasjoner';
-    }
-    if (erProd()) {
-        return 'https://familie-integrasjoner.prod-fss-pub.nais.io';
-    } else {
-        return 'https://familie-integrasjoner.dev-fss-pub.nais.io';
-    }
+export function hentFamilieIntegrasjonerBaseUrl(): string {
+    return 'http://familie-integrasjoner';
 }

@@ -22,10 +22,7 @@ export const handlers = [
             { status: 200 }
         );
     }),
-    http.get(
-        'https://familie-integrasjoner.dev-fss-pub.nais.io/api/journalpostselvbetjening/dokumentoversikt/BAR',
-        () => {
-            return HttpResponse.json(dokumenterFraSaf, { status: 200 });
-        }
-    ),
+    http.get('http://familie-integrasjoner/api/journalpostselvbetjening/dokumentoversikt/BAR', () => {
+        return HttpResponse.json(dokumenterFraSaf, { status: 200 });
+    }),
 ];
