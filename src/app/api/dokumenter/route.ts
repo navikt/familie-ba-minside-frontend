@@ -33,10 +33,10 @@ export async function GET(req: NextRequest) {
 
         const journalposter: Journalpost[] = dokumentoversikt.tema.flatMap(t => t.journalposter);
         return NextResponse.json(journalposter, { status: response.status });
-    } catch (feil) {
-        if (feil instanceof Error && feil.name === 'TimeoutError') {
+    } catch (error) {
+        if (error instanceof Error && error.name === 'TimeoutError') {
             return new NextResponse('familie-integrasjoner svarte ikke i tide', { status: 504 });
         }
-        throw feil;
+        throw error;
     }
 }
