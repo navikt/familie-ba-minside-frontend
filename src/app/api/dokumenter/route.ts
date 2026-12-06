@@ -1,4 +1,3 @@
-import { logger } from '@navikt/next-logger';
 import { type NextRequest, NextResponse } from 'next/server';
 import { v4 as uuid } from 'uuid';
 import { hentOboToken } from '@/server/auth/hentOboToken';
@@ -15,14 +14,13 @@ export async function GET(req: NextRequest) {
         return new NextResponse(oboToken.error, { status: 401 });
     }
     const url = `${integrasjonerBaseUrl}/api/journalpostselvbetjening/dokumentoversikt/BAR`;
-    const callId = uuid();
 
     try {
         const response = await fetch(url, {
             headers: {
                 Authorization: `Bearer ${oboToken.token}`,
                 'Nav-Consumer-Id': 'familie-ba-minside-frontend',
-                'Nav-Call-Id': callId,
+                'Nav-Call-Id': uuid(),
             },
             signal: AbortSignal.timeout(TIMEOUT_MS),
         });
@@ -37,7 +35,6 @@ export async function GET(req: NextRequest) {
         return NextResponse.json(journalposter, { status: response.status });
     } catch (feil) {
         if (feil instanceof Error && feil.name === 'TimeoutError') {
-            logger.error(`familie-integrasjoner svarte ikke i tide. callId=${callId}`);
             return new NextResponse('familie-integrasjoner svarte ikke i tide', { status: 504 });
         }
         throw feil;

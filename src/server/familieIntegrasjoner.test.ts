@@ -1,5 +1,4 @@
 // @vitest-environment node
-import { logger } from '@navikt/next-logger';
 import { NextRequest } from 'next/server';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { GET as hentDokument } from '@/app/api/dokument/route';
@@ -7,7 +6,6 @@ import { GET as hentDokumenter } from '@/app/api/dokumenter/route';
 import { hentOboToken } from '@/server/auth/hentOboToken';
 
 vi.mock('@/server/auth/hentOboToken', () => ({ hentOboToken: vi.fn() }));
-vi.mock('@navikt/next-logger', () => ({ logger: { error: vi.fn() } }));
 vi.mock('@/util/unleash', async importOriginal => ({
     ...(await importOriginal<typeof import('@/util/unleash')>()),
     initialiserUnleash: vi.fn(),
@@ -61,7 +59,7 @@ describe.each([
     });
 });
 
-test('dokumenter svarer 504 og logger én linje når familie-integrasjoner ikke svarer i tide', async () => {
+test('dokumenter svarer 504 når familie-integrasjoner ikke svarer i tide', async () => {
     vi.mocked(hentOboToken).mockResolvedValue({ ok: true, token: 'test-token' });
     const timeout = vi.spyOn(AbortSignal, 'timeout');
     const fetchMock = vi
@@ -76,5 +74,4 @@ test('dokumenter svarer 504 og logger én linje når familie-integrasjoner ikke 
         expect.any(String),
         expect.objectContaining({ signal: timeout.mock.results[0].value })
     );
-    expect(logger.error).toHaveBeenCalledTimes(1);
 });
