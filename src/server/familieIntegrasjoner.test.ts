@@ -58,3 +58,20 @@ describe.each([
         expect(fetchMock).not.toHaveBeenCalled();
     });
 });
+
+test('dokumenter svarer 504 når familie-integrasjoner ikke svarer i tide', async () => {
+    vi.mocked(hentOboToken).mockResolvedValue({ ok: true, token: 'test-token' });
+    const timeout = vi.spyOn(AbortSignal, 'timeout');
+    const fetchMock = vi
+        .spyOn(globalThis, 'fetch')
+        .mockRejectedValue(new DOMException('The operation was aborted due to timeout', 'TimeoutError'));
+
+    const result = await hentDokumenter(new NextRequest('http://localhost/api/dokumenter'));
+
+    expect(result.status).toBe(504);
+    expect(timeout).toHaveBeenCalledWith(20_000);
+    expect(fetchMock).toHaveBeenCalledWith(
+        expect.any(String),
+        expect.objectContaining({ signal: timeout.mock.results[0].value })
+    );
+});
