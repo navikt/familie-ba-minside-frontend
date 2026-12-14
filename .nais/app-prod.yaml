@@ -41,7 +41,7 @@ spec:
     outbound:
       rules:
         - application: nav-dekoratoren
-          namespace: personbruker
+          namespace: navno
         - application: familie-integrasjoner
       external:
         - host: teamfamilie-unleash-api.nav.cloud.nais.io
