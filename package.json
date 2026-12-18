@@ -28,7 +28,7 @@
         "@navikt/next-logger": "5.0.2",
         "@navikt/oasis": "4.2.3",
         "csp-header": "6.4.0",
-        "html-react-parser": "6.1.10",
+        "html-react-parser": "6.1.12",
         "next": "16.5.0",
         "pino": "10.4.0",
         "react": "19.3.1",
